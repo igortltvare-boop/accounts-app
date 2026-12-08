@@ -31,54 +31,48 @@ h2{font-size:1rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5p
 .row.total .label,.row.total .value{font-size:1.05rem;color:var(--green)}
 .row.warn .value{color:var(--red)}
 input,select,button,textarea{font-family:inherit;font-size:1rem}
-input,select,textarea{
-  width:100%;padding:11px 12px;border:2px solid var(--border);
-  border-radius:10px;background:#12121f;color:var(--text);outline:none;
-}
+input,select,textarea{width:100%;padding:11px 12px;border:2px solid var(--border);border-radius:10px;background:#12121f;color:var(--text);outline:none;}
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
-button{
-  border:none;border-radius:10px;padding:12px;font-weight:600;
-  background:var(--card2);color:var(--text);cursor:pointer;
-  transition:transform .1s,opacity .1s;
-}
+button{border:none;border-radius:10px;padding:12px;font-weight:600;background:var(--card2);color:var(--text);cursor:pointer;transition:transform .1s,opacity .1s;}
 button:active{transform:scale(.98);opacity:.9}
 .btn-main{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;width:100%;margin-top:10px}
 .btn-danger{background:#5a1f1f;color:#ffb3b3;width:100%;margin-top:10px}
 .btn-small{padding:7px 10px;font-size:.85rem}
-.tabs{
-  position:fixed;bottom:0;left:0;right:0;display:flex;
-  background:var(--card);border-top:1px solid var(--border);z-index:1000;
-}
-.tabs button{
-  flex:1;border-radius:0;background:transparent;color:var(--muted);
-  padding:12px 4px;font-size:.78rem;font-weight:600;
-}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--border);z-index:1000;}
+.tabs button{flex:1;border-radius:0;background:transparent;color:var(--muted);padding:12px 4px;font-size:.78rem;font-weight:600;}
 .tabs button.active{color:var(--accent);border-top:3px solid var(--accent)}
-.tab-page{display:none}
-.tab-page.active{display:block}
+.tab-page{display:none}.tab-page.active{display:block}
 .month-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .month-nav button{width:46px;padding:10px 0;font-size:1.2rem}
 .month-title{font-size:1.05rem;font-weight:700;text-align:center;flex:1}
-.item{background:var(--card2);border-radius:10px;padding:10px;margin-bottom:8px}
+.item{background:var(--card2);border-radius:10px;padding:12px;margin-bottom:8px; transition: all 0.3s;}
 .item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.item-name{font-weight:600; display:flex; align-items:center; flex-wrap:wrap;}
-.item-meta{font-size:.8rem;color:var(--muted);margin-top:3px}
-.item-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.check-row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
-.check-row input[type=checkbox]{width:22px;height:22px;accent-color:var(--green)}
-.check-row input[type=date]{width:auto;flex:1;min-width:130px;padding:6px 8px;font-size:.85rem}
+.item-name{font-weight:600;font-size:1.05rem; margin-bottom:6px;}
+.item-meta{font-size:.9rem;color:var(--muted);margin-top:4px; line-height:1.5;}
+.item-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
 .empty{color:var(--muted);text-align:center;padding:16px 0;font-size:.9rem}
 .hint{font-size:.78rem;color:var(--muted);margin-top:6px}
-.inline-2{display:flex;gap:8px}
-.inline-2 > *{flex:1}
+.field-row { display:flex; gap:8px; margin-top:10px; }
+.field-box { flex:1; }
+.field-box label { margin-top:0; font-size:0.75rem; }
+.highlight-text { color: var(--accent); font-weight: bold; font-size: 1rem; }
+.cost-text { color: var(--green); font-weight: bold; font-size: 1rem; }
 .badge{display:inline-block;font-size:.72rem;padding:2px 7px;border-radius:6px;background:var(--border);color:var(--muted);margin-left:6px}
 .badge.paid{background:#1e4d32;color:#8ff0b5}
 .badge.due{background:#5a4a1f;color:#ffe08a}
 
-.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; flex-shrink: 0; }
+/* Стили для просроченных счетов */
+.item.overdue {
+  border: 2px solid var(--red);
+  background: rgba(231, 76, 60, 0.1);
+  box-shadow: 0 0 10px rgba(231, 76, 60, 0.3);
+}
+.item.overdue .item-name { color: var(--red); }
+.badge.overdue-badge { background: var(--red); color: white; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
 
-/* Поле ввода суммы прямо в карточке счёта */
+/* Поле ввода суммы */
 .amount-input {
   width: 100px;
   padding: 6px 8px;
@@ -91,35 +85,13 @@ button:active{transform:scale(.98);opacity:.9}
   border-radius: 8px;
 }
 .amount-input::placeholder { color: var(--muted); font-weight: normal; }
-
-.chart-container{display:flex;flex-direction:column;align-items:center;margin-bottom:16px}
-.donut-chart{
-  width:180px; height:180px; border-radius:50%;
-  position:relative; display:flex; align-items:center; justify-content:center;
-  background:#2a2a40; margin-bottom:12px; transition: background 0.3s;
-}
-.donut-inner{
-  width:130px; height:130px; border-radius:50%;
-  background:var(--card); display:flex; flex-direction:column;
-  align-items:center; justify-content:center;
-  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
-}
-.donut-center-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
-.donut-center-value{font-size:1.2rem;font-weight:700;}
-.donut-center-value.positive{color:var(--green)}
-.donut-center-value.negative{color:var(--red)}
-
-.legend{width:100%;display:flex;flex-direction:column;gap:6px}
-.legend-item{display:flex;justify-content:space-between;align-items:center;font-size:.85rem}
-.legend-left{display:flex;align-items:center;gap:8px}
-.legend-color{width:12px;height:12px;border-radius:3px;flex-shrink:0}
-.legend-name{color:var(--text)}
 </style>
 </head>
 <body>
 
 <h1>💰 Учёт счетов</h1>
 
+<!-- ================= МЕСЯЦ ================= -->
 <div class="tab-page active" id="page-month">
   <div class="card">
     <div class="month-nav">
@@ -131,24 +103,11 @@ button:active{transform:scale(.98);opacity:.9}
   </div>
 
   <div class="card">
-    <h2>Расходы за месяц</h2>
-    <div class="chart-container">
-      <div class="donut-chart" id="donutChart">
-        <div class="donut-inner">
-          <div class="donut-center-label">Остаток</div>
-          <div class="donut-center-value" id="donutCenterValue">0 €</div>
-        </div>
-      </div>
-      <div class="legend" id="chartLegend"></div>
-    </div>
-  </div>
-
-  <div class="card">
     <h2>Доход</h2>
     <div id="incomeList"></div>
-    <div class="inline-2" style="margin-top:8px">
-      <input id="incomeSum" type="number" step="0.01" min="0" placeholder="Сумма €" inputmode="decimal">
-      <input id="incomeDesc" placeholder="Описание (зарплата)">
+    <div class="field-row" style="margin-top:8px">
+      <div class="field-box"><input id="incomeSum" type="number" step="0.01" min="0" placeholder="Сумма €" inputmode="decimal"></div>
+      <div class="field-box"><input id="incomeDesc" placeholder="Описание (зарплата)"></div>
     </div>
     <button class="btn-main" onclick="addIncome()">Добавить доход</button>
   </div>
@@ -156,15 +115,15 @@ button:active{transform:scale(.98);opacity:.9}
   <div class="card">
     <h2>Счета к оплате</h2>
     <div id="billsList"></div>
-    <div class="hint">Впишите сумму, когда получите счёт. Она сохранится только для этого месяца.</div>
+    <div class="hint">С 25-го числа неоплаченные счета подсвечиваются красным.</div>
   </div>
 
   <div class="card">
     <h2>Разовые траты</h2>
     <div id="oneoffList"></div>
-    <div class="inline-2" style="margin-top:8px">
-      <input id="oneoffSum" type="number" step="0.01" min="0" placeholder="Сумма €" inputmode="decimal">
-      <input id="oneoffDesc" placeholder="Описание (Авторемонт)">
+    <div class="field-row" style="margin-top:8px">
+      <div class="field-box"><input id="oneoffSum" type="number" step="0.01" min="0" placeholder="Сумма €" inputmode="decimal"></div>
+      <div class="field-box"><input id="oneoffDesc" placeholder="Описание (Авторемонт)"></div>
     </div>
     <select id="oneoffCategory" style="margin-top:8px"></select>
     <input id="oneoffNote" placeholder="Дополнение (замена масла, 270 000 км)" style="margin-top:8px">
@@ -181,11 +140,12 @@ button:active{transform:scale(.98);opacity:.9}
   </div>
 </div>
 
+<!-- ================= СЧЕТА ================= -->
 <div class="tab-page" id="page-bills">
   <div class="card">
     <h2>Управление категориями</h2>
     <div id="categoriesList"></div>
-    <div class="inline-2" style="margin-top:8px">
+    <div class="field-row" style="margin-top:8px">
       <input id="newCatName" placeholder="Название (например, Авто)">
       <button class="btn-small" style="width:auto;min-width:80px" onclick="addCategory()">Добавить</button>
     </div>
@@ -218,7 +178,6 @@ button:active{transform:scale(.98);opacity:.9}
     <input id="bNote" placeholder="">
     <button class="btn-main" id="saveBillBtn" onclick="addBill()">Сохранить счёт</button>
     <button class="btn-small" id="cancelBillBtn" style="display:none;width:100%;margin-top:8px" onclick="cancelBillEdit()">Отмена</button>
-    <div class="hint">Суммы здесь больше нет. Она вводится каждый месяц отдельно.</div>
   </div>
 
   <div class="card">
@@ -227,13 +186,12 @@ button:active{transform:scale(.98);opacity:.9}
   </div>
 </div>
 
+<!-- ================= ИСТОРИЯ ================= -->
 <div class="tab-page" id="page-history">
-  <div class="card">
-    <h2>История по месяцам</h2>
-    <div id="historyList"></div>
-  </div>
+  <div class="card"><h2>История по месяцам</h2><div id="historyList"></div></div>
 </div>
 
+<!-- ================= ДАННЫЕ ================= -->
 <div class="tab-page" id="page-data">
   <div class="card">
     <h2>Экспорт и импорт</h2>
@@ -282,46 +240,19 @@ function loadState(){
         {id: 'c4', name: 'Другое', color: DEFAULT_COLORS[3]}
       ];
     }
-
-    // МИГРАЦИЯ ДАННЫХ (перенос старых сумм из шаблонов в месяцы)
-    let needsSave = false;
-    state.bills.forEach(b => {
-      if (b.sum !== undefined) {
-        // Если у шаблона была сумма, переносим её в текущий месяц и во все прошлые,
-        // где этот счёт должен быть оплачен
-        Object.keys(state.months).forEach(mKey => {
-          const md = state.months[mKey];
-          if(!md.payments) md.payments = {};
-          if(!md.payments[b.id]) md.payments[b.id] = {paid:false, date:''};
-          if(md.payments[b.id].amount === undefined) {
-             // Вписываем старую сумму, чтобы история не обнулилась
-             md.payments[b.id].amount = b.sum;
-          }
-        });
-        delete b.sum; // Удаляем сумму из шаблона навсегда
-        needsSave = true;
-      }
-    });
-    if(needsSave) saveState();
-
   }catch(e){ console.error(e); }
 }
 
-function getOtherCategory() {
-  return state.categories.find(c => c.name.toLowerCase() === 'другое' || c.name.toLowerCase() === 'другие');
-}
-
+function getOtherCategory() { return state.categories.find(c => c.name.toLowerCase() === 'другое' || c.name.toLowerCase() === 'другие'); }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
-function fmt(num){ 
-  if(num === undefined || num === null || num === '') return '0.00 €';
-  return (Number(num)||0).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €'; 
-}
+function fmt(num){ return (Number(num)||0).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €'; }
 function pad(n){ return String(n).padStart(2,'0'); }
 function monthKey(y, m){ return y + '-' + pad(m); }
 function parseMonthKey(k){ const [y,m] = k.split('-').map(Number); return {year:y, month:m}; }
 function currentMonthKey(){ const d = new Date(); return monthKey(d.getFullYear(), d.getMonth()+1); }
 function monthTitle(k){ const {year,month} = parseMonthKey(k); return MONTH_NAMES[month-1] + ' ' + year; }
 function todayISO(){ const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
 
 function getMonthData(key){
   if(!state.months[key]) state.months[key] = { incomes:[], payments:{}, oneoffs:[] };
@@ -342,6 +273,26 @@ function billsDueForMonth(key){
   return state.bills.filter(b => billDueInMonth(b, year, month));
 }
 
+// --- Звук ---
+function playAlertSound() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if(!AudioContext) return;
+    const ctx = new AudioContext();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    osc.frequency.setValueAtTime(660, ctx.currentTime + 0.15);
+    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.4);
+  } catch(e) { console.log('Звук не поддерживается', e); }
+}
+
 // --- Категории ---
 function addCategory(){
   const name = document.getElementById('newCatName').value.trim();
@@ -351,47 +302,30 @@ function addCategory(){
   document.getElementById('newCatName').value = '';
   saveState(); renderCategories(); renderForms();
 }
-
 function deleteCategory(id){
   if(!confirm('Удалить категорию? Счета в ней станут "Без категории".')) return;
   state.categories = state.categories.filter(c => c.id !== id);
   state.bills.forEach(b => { if(b.categoryId === id) b.categoryId = null; });
   saveState(); renderCategories(); renderForms(); renderMonth();
 }
-
 function renderCategories(){
   const box = document.getElementById('categoriesList');
   box.innerHTML = '';
   if(!state.categories.length) { box.innerHTML = '<div class="empty">Нет категорий</div>'; return; }
-  
   state.categories.forEach(c => {
-    const el = document.createElement('div');
-    el.className = 'item';
-    el.style.padding = '8px';
-    el.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <div style="width:16px; height:16px; border-radius:4px; background:${c.color}"></div>
-          <span style="font-weight:600">${escapeHtml(c.name)}</span>
-        </div>
-        <button class="btn-small" style="color:var(--red); background:transparent; padding:4px 8px" onclick="deleteCategory('${c.id}')">✕</button>
-      </div>
-    `;
+    const el = document.createElement('div'); el.className = 'item'; el.style.padding = '8px';
+    el.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center;"><div style="display:flex; align-items:center; gap:8px;"><div style="width:16px; height:16px; border-radius:4px; background:${c.color}"></div><span style="font-weight:600">${escapeHtml(c.name)}</span></div><button class="btn-small" style="color:var(--red); background:transparent; padding:4px 8px" onclick="deleteCategory('${c.id}')">✕</button></div>`;
     box.appendChild(el);
   });
 }
-
 function renderForms(){
   const catSelects = [document.getElementById('bCategory'), document.getElementById('oneoffCategory')];
   const defaultOther = getOtherCategory()?.id || '';
-
   catSelects.forEach(sel => {
     if(!sel) return;
     const val = sel.value || (sel.id === 'oneoffCategory' ? defaultOther : '');
     sel.innerHTML = '<option value="">Без категории</option>';
-    state.categories.forEach(c => {
-      sel.innerHTML += `<option value="${c.id}">${escapeHtml(c.name)}</option>`;
-    });
+    state.categories.forEach(c => { sel.innerHTML += `<option value="${c.id}">${escapeHtml(c.name)}</option>`; });
     if(val) sel.value = val;
   });
 }
@@ -405,21 +339,19 @@ function renderMonth(){
   const incBox = document.getElementById('incomeList');
   incBox.innerHTML = md.incomes.length ? '' : '<div class="empty">Доход не введён</div>';
   md.incomes.forEach(inc => {
-    incBox.innerHTML += `
-      <div class="item">
-        <div class="item-head">
-          <div class="item-name">${escapeHtml(inc.desc)}</div>
-          <div class="item-sum" style="color:var(--accent)">${fmt(inc.sum)}</div>
-        </div>
-        <div class="item-actions"><button class="btn-small" onclick="deleteIncome('${inc.id}')">Удалить</button></div>
-      </div>`;
+    incBox.innerHTML += `<div class="item"><div class="item-head"><div class="item-name">${escapeHtml(inc.desc)}</div><div class="item-sum" style="color:var(--accent)">${fmt(inc.sum)}</div></div><div class="item-actions"><button class="btn-small" onclick="deleteIncome('${inc.id}')">Удалить</button></div></div>`;
   });
 
-  // Счета (с вводом суммы)
+  // Счета
   const billsBox = document.getElementById('billsList');
   billsBox.innerHTML = '';
   const due = billsDueForMonth(currentMonth);
   if(!due.length) billsBox.innerHTML = '<div class="empty">В этом месяце счетов нет</div>';
+
+  const today = new Date();
+  const isCurrent = (currentMonth === currentMonthKey());
+  const isLate = isCurrent && today.getDate() >= 25;
+  let overdueCount = 0;
   
   due.forEach(bill => {
     const pay = md.payments[bill.id] || {paid:false, date:'', amount:''};
@@ -427,15 +359,17 @@ function renderMonth(){
     let cat = state.categories.find(c => c.id === bill.categoryId);
     if (!cat && !bill.categoryId) cat = getOtherCategory();
 
+    const isOverdue = isLate && !paid;
+    if (isOverdue) overdueCount++;
+
+    const extraClass = isOverdue ? ' overdue' : '';
+    const badge = paid ? '<span class="badge paid">оплачено</span>' : (isOverdue ? '<span class="badge overdue-badge">⚠️ К ОПЛАТЕ!</span>' : '<span class="badge due">к оплате</span>');
+
     billsBox.innerHTML += `
-      <div class="item">
+      <div class="item${extraClass}">
         <div class="item-head">
           <div>
-            <div class="item-name">
-              ${cat ? `<span class="dot" style="background:${cat.color}"></span>` : ''}
-              ${escapeHtml(bill.name)} 
-              <span class="badge ${paid?'paid':'due'}">${paid?'оплачено':'к оплате'}</span>
-            </div>
+            <div class="item-name">${cat ? `<span class="dot" style="background:${cat.color}"></span>` : ''}${escapeHtml(bill.name)} ${badge}</div>
             ${bill.note ? `<div class="item-meta">${escapeHtml(bill.note)}</div>` : ''}
           </div>
           <div>
@@ -450,56 +384,38 @@ function renderMonth(){
       </div>`;
   });
 
+  if (isCurrent && overdueCount > 0) {
+    setTimeout(() => {
+      alert('⚠️ ВНИМАНИЕ! У вас ' + overdueCount + ' неоплаченных счетов (срок с 25 числа).');
+      playAlertSound();
+    }, 500);
+  }
+
   // Разовые
   const ooBox = document.getElementById('oneoffList');
   ooBox.innerHTML = md.oneoffs.length ? '' : '<div class="empty">Разовых трат нет</div>';
   md.oneoffs.forEach(o => {
     let cat = state.categories.find(c => c.id === o.categoryId);
     if (!cat && !o.categoryId) cat = getOtherCategory();
-
-    ooBox.innerHTML += `
-      <div class="item">
-        <div class="item-head">
-          <div>
-            <div class="item-name">
-              ${cat ? `<span class="dot" style="background:${cat.color}"></span>` : ''}
-              ${escapeHtml(o.desc)}
-            </div>
-            ${o.note ? `<div class="item-meta">${escapeHtml(o.note)}</div>` : ''}
-          </div>
-          <div class="item-sum">${fmt(o.sum)}</div>
-        </div>
-        <div class="check-row">
-          <span style="font-size:.85rem;color:var(--muted)">Дата:</span>
-          <input type="date" value="${o.date || ''}" onchange="updateOneOffDate('${o.id}', this.value)">
-        </div>
-        <div class="item-actions"><button class="btn-small" onclick="deleteOneOff('${o.id}')">Удалить</button></div>
-      </div>`;
+    ooBox.innerHTML += `<div class="item"><div class="item-head"><div><div class="item-name">${cat ? `<span class="dot" style="background:${cat.color}"></span>` : ''}${escapeHtml(o.desc)}</div>${o.note ? `<div class="item-meta">${escapeHtml(o.note)}</div>` : ''}</div><div class="item-sum">${fmt(o.sum)}</div></div><div class="check-row"><span style="font-size:.85rem;color:var(--muted)">Дата:</span><input type="date" value="${o.date || ''}" onchange="updateOneOffDate('${o.id}', this.value)"></div><div class="item-actions"><button class="btn-small" onclick="deleteOneOff('${o.id}')">Удалить</button></div></div>`;
   });
 
   renderMonthTotals();
-  renderChart();
 }
 
-// Функция обновления суммы в конкретном месяце
 function updateBillAmount(id, val) {
   const md = getMonthData(currentMonth);
-  if(!md.payments[id]) md.payments[id] = {paid:false, date:''};
+  if(!md.payments[id]) md.payments[id] = {paid:false, date:'', amount:''};
   md.payments[id].amount = val !== '' ? parseFloat(val) : '';
-  saveState();
-  renderMonthTotals();
-  renderChart();
+  saveState(); renderMonthTotals();
 }
 
 function renderMonthTotals(){
   const md = getMonthData(currentMonth);
   const due = billsDueForMonth(currentMonth);
-  
   const income = md.incomes.reduce((s,i)=>s+(Number(i.sum)||0),0);
   
-  let billsSum = 0;
-  let paidSum = 0;
-
+  let billsSum = 0, paidSum = 0;
   due.forEach(b => {
     const pay = md.payments[b.id] || {};
     const amt = Number(pay.amount) || 0;
@@ -522,84 +438,6 @@ function renderMonthTotals(){
   restEl.parentElement.classList.toggle('warn', rest < 0);
 }
 
-// --- Диаграмма ---
-function renderChart(){
-  const md = getMonthData(currentMonth);
-  const due = billsDueForMonth(currentMonth);
-  
-  let expenses = [];
-  
-  due.forEach(b => {
-    const pay = md.payments[b.id] || {};
-    const amt = Number(pay.amount) || 0;
-    if(amt > 0) expenses.push({ sum: amt, catId: b.categoryId });
-  });
-  
-  md.oneoffs.forEach(o => {
-    const amt = Number(o.sum) || 0;
-    if(amt > 0) expenses.push({ sum: amt, catId: o.categoryId });
-  });
-
-  const totalExp = expenses.reduce((s,e)=>s+e.sum, 0);
-  
-  let grouped = {};
-  const otherCat = getOtherCategory();
-
-  expenses.forEach(e => {
-    let cid = e.catId;
-    if (!cid) cid = otherCat ? otherCat.id : 'none';
-    grouped[cid] = (grouped[cid] || 0) + e.sum;
-  });
-
-  const donut = document.getElementById('donutChart');
-  const legend = document.getElementById('chartLegend');
-  const centerVal = document.getElementById('donutCenterValue');
-  
-  const income = md.incomes.reduce((s,i)=>s+(Number(i.sum)||0),0);
-  const rest = income - totalExp;
-  
-  centerVal.textContent = fmt(rest);
-  centerVal.className = 'donut-center-value ' + (rest >= 0 ? 'positive' : 'negative');
-
-  if(totalExp === 0){
-    donut.style.background = '#2a2a40';
-    legend.innerHTML = '<div class="empty" style="padding:10px 0">Нет расходов для отображения</div>';
-    return;
-  }
-
-  let gradientParts = [];
-  let currentAngle = 0;
-  legend.innerHTML = '';
-
-  Object.keys(grouped).forEach(cid => {
-    const sum = grouped[cid];
-    const percent = (sum / totalExp) * 100;
-    const angle = (sum / totalExp) * 360;
-    
-    let color = '#888';
-    let name = 'Без категории';
-    if(cid !== 'none'){
-      const cat = state.categories.find(c => c.id === cid);
-      if(cat){ color = cat.color; name = cat.name; }
-    }
-
-    gradientParts.push(`${color} ${currentAngle}deg ${currentAngle + angle}deg`);
-    currentAngle += angle;
-
-    legend.innerHTML += `
-      <div class="legend-item">
-        <div class="legend-left">
-          <div class="legend-color" style="background:${color}"></div>
-          <span class="legend-name">${escapeHtml(name)}</span>
-        </div>
-        <span style="font-weight:600">${percent.toFixed(0)}%</span>
-      </div>
-    `;
-  });
-
-  donut.style.background = `conic-gradient(${gradientParts.join(', ')})`;
-}
-
 // --- Действия ---
 function addIncome(){
   const sum = parseFloat(document.getElementById('incomeSum').value);
@@ -610,11 +448,7 @@ function addIncome(){
   document.getElementById('incomeSum').value = ''; document.getElementById('incomeDesc').value = '';
   saveState(); renderMonth();
 }
-function deleteIncome(id){
-  const md = getMonthData(currentMonth);
-  md.incomes = md.incomes.filter(i=>i.id!==id);
-  saveState(); renderMonth();
-}
+function deleteIncome(id){ const md = getMonthData(currentMonth); md.incomes = md.incomes.filter(i=>i.id!==id); saveState(); renderMonth(); }
 
 function togglePaid(id, checked){
   const md = getMonthData(currentMonth);
@@ -637,34 +471,15 @@ function addOneOff(){
   const desc = document.getElementById('oneoffDesc').value.trim();
   const note = document.getElementById('oneoffNote').value.trim();
   let catId = document.getElementById('oneoffCategory').value;
-  
-  if(!catId) {
-    const otherCat = getOtherCategory();
-    if(otherCat) catId = otherCat.id;
-  }
-
+  if(!catId) { const otherCat = getOtherCategory(); if(otherCat) catId = otherCat.id; }
   if(!Number.isFinite(sum) || sum <= 0) return alert('Введите сумму');
   const md = getMonthData(currentMonth);
   md.oneoffs.push({id:uid(), sum, desc: desc||'Трата', note, catId, date:todayISO()});
-  
-  document.getElementById('oneoffSum').value = ''; 
-  document.getElementById('oneoffDesc').value = ''; 
-  document.getElementById('oneoffNote').value = '';
-  
+  document.getElementById('oneoffSum').value = ''; document.getElementById('oneoffDesc').value = ''; document.getElementById('oneoffNote').value = '';
   saveState(); renderMonth();
 }
-
-function updateOneOffDate(id, newDate){
-  const md = getMonthData(currentMonth);
-  const o = md.oneoffs.find(x => x.id === id);
-  if(o) { o.date = newDate; saveState(); }
-}
-
-function deleteOneOff(id){
-  const md = getMonthData(currentMonth);
-  md.oneoffs = md.oneoffs.filter(o=>o.id!==id);
-  saveState(); renderMonth();
-}
+function updateOneOffDate(id, newDate){ const md = getMonthData(currentMonth); const o = md.oneoffs.find(x => x.id === id); if(o) { o.date = newDate; saveState(); } }
+function deleteOneOff(id){ const md = getMonthData(currentMonth); md.oneoffs = md.oneoffs.filter(o=>o.id!==id); saveState(); renderMonth(); }
 
 // --- Счета-шаблоны ---
 function addBill(){
@@ -723,85 +538,38 @@ function renderBillsTemplates(){
   state.bills.forEach(b => {
     let cat = state.categories.find(c => c.id === b.categoryId);
     if (!cat && !b.categoryId) cat = getOtherCategory();
-
     const periodText = b.period === 1 ? 'каждый месяц' : b.period === 2 ? 'раз в 2 мес' : b.period === 3 ? 'раз в 3 мес' : b.period === 6 ? 'раз в 6 мес' : 'раз в год';
-    box.innerHTML += `
-      <div class="item">
-        <div class="item-head">
-          <div>
-            <div class="item-name">
-              ${cat ? `<span class="dot" style="background:${cat.color}"></span>` : ''}
-              ${escapeHtml(b.name)}
-            </div>
-            <div class="item-meta">${periodText}${b.period !== 1 ? ' • ' + MONTH_NAMES[(b.firstMonth||1)-1] : ''}</div>
-          </div>
-        </div>
-        <div class="item-actions">
-          <button class="btn-small" onclick="editBill('${b.id}')">Редактировать</button>
-          <button class="btn-small" onclick="deleteBill('${b.id}')">Удалить</button>
-        </div>
-      </div>`;
+    box.innerHTML += `<div class="item"><div class="item-head"><div><div class="item-name">${cat ? `<span class="dot" style="background:${cat.color}"></span>` : ''}${escapeHtml(b.name)}</div><div class="item-meta">${periodText}${b.period !== 1 ? ' • ' + MONTH_NAMES[(b.firstMonth||1)-1] : ''}</div></div></div><div class="item-actions"><button class="btn-small" onclick="editBill('${b.id}')">Редактировать</button><button class="btn-small" onclick="deleteBill('${b.id}')">Удалить</button></div></div>`;
   });
 }
 
-// --- Навигация и прочее ---
+// --- Навигация и данные ---
 function switchTab(name){
   document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
+  function switchTab(name){
+  document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
   document.querySelector('.tabs button[data-tab="' + name + '"]').classList.add('active');
+  
   if(name === 'month') renderMonth();
   if(name === 'bills') { renderCategories(); renderBillsTemplates(); }
   if(name === 'history') renderHistory();
 }
+
 function shiftMonth(delta){
+  if(editingBillId) cancelBillEdit();
   const {year, month} = parseMonthKey(currentMonth);
   const d = new Date(year, month - 1 + delta, 1);
   currentMonth = monthKey(d.getFullYear(), d.getMonth()+1);
   renderMonth();
 }
 function goCurrentMonth(){
+  if(editingBillId) cancelBillEdit();
   currentMonth = currentMonthKey();
   renderMonth();
-}
-
-function renderHistory(){
-  const box = document.getElementById('historyList');
-  box.innerHTML = '';
-  const keys = new Set(Object.keys(state.months));
-  const now = new Date();
-  for(let i=0;i<12;i++){ const d = new Date(now.getFullYear(), now.getMonth()-i, 1); keys.add(monthKey(d.getFullYear(), d.getMonth()+1)); }
-  
-  Array.from(keys).sort().reverse().forEach(key => {
-    const md = state.months[key];
-    if(!md && key !== currentMonthKey()) return;
-    
-    const due = billsDueForMonth(key);
-    let billsSum = 0;
-    due.forEach(b => {
-      const pay = md?.payments?.[b.id] || {};
-      billsSum += Number(pay.amount)||0;
-    });
-
-    const oneoffSum = (md?.oneoffs||[]).reduce((s,o)=>s+(Number(o.sum)||0),0);
-    const income = (md?.incomes||[]).reduce((s,i)=>s+(Number(i.sum)||0),0);
-    const total = billsSum + oneoffSum;
-    const rest = income - total;
-    
-    if(total === 0 && income === 0) return;
-
-    box.innerHTML += `
-      <div class="item" style="cursor:pointer" onclick="currentMonth='${key}'; switchTab('month');">
-        <div class="item-head">
-          <div>
-            <div class="item-name">${monthTitle(key)}</div>
-            <div class="item-meta">доход ${fmt(income)} • расход ${fmt(total)}</div>
-          </div>
-          <div class="item-sum" style="color:${rest<0?'var(--red)':'var(--green)'}">${fmt(rest)}</div>
-        </div>
-      </div>`;
-  });
-  if(!box.innerHTML) box.innerHTML = '<div class="empty">Данных нет</div>';
 }
 
 function exportData(){
@@ -831,15 +599,38 @@ function clearAll(){
   }
 }
 
-function escapeHtml(s){ return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+function renderHistory(){
+  const box = document.getElementById('historyList');
+  box.innerHTML = '';
+  const keys = new Set(Object.keys(state.months));
+  const now = new Date();
+  for(let i=0;i<12;i++){ const d = new Date(now.getFullYear(), now.getMonth()-i, 1); keys.add(monthKey(d.getFullYear(), d.getMonth()+1)); }
+  
+  Array.from(keys).sort().reverse().forEach(key => {
+    const md = state.months[key];
+    if(!md && key !== currentMonthKey()) return;
+    const due = billsDueForMonth(key);
+    const billsSum = due.reduce((s,b)=>s+((md?.payments?.[b.id]?.amount)||0),0);
+    const oneoffSum = (md?.oneoffs||[]).reduce((s,o)=>s+(Number(o.sum)||0),0);
+    const income = (md?.incomes||[]).reduce((s,i)=>s+(Number(i.sum)||0),0);
+    const total = billsSum + oneoffSum;
+    const rest = income - total;
+    if(total === 0 && income === 0) return;
 
-window.addEventListener('DOMContentLoaded', () => {
+    box.innerHTML += `<div class="item" style="cursor:pointer" onclick="currentMonth='${key}'; switchTab('month');"><div class="item-head"><div><div class="item-name">${monthTitle(key)}</div><div class="item-meta">доход ${fmt(income)} • расход ${fmt(total)}</div></div><div class="item-sum" style="color:${rest<0?'var(--red)':'var(--green)'}">${fmt(rest)}</div></div></div>`;
+  });
+  if(!box.innerHTML) box.innerHTML = '<div class="empty">Данных нет</div>';
+}
+
+window.onload = function() {
   loadState();
   currentMonth = currentMonthKey();
   renderForms();
+  renderCategories();
+  renderBillsTemplates();
   renderMonth();
   switchTab('month');
-});
+};
 </script>
 </body>
 </html>
