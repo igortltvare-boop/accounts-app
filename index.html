@@ -11,7 +11,7 @@
   --bg:#0f0f1a; --card:#1a1a2e; --card2:#22223a;
   --accent:#4cc9f0; --accent2:#7209b7;
   --text:#e8e8e8; --muted:#a0a0b0;
-  --green:#2ecc71; --red:#e74c3c;
+  --green:#2ecc71; --red:#e74c3c; --yellow:#f1c40f;
   --border:#2a2a40;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -62,8 +62,7 @@ button:active{transform:scale(.98);opacity:.9}
 .month-title{font-size:1.05rem;font-weight:700;text-align:center;flex:1}
 .item{background:var(--card2);border-radius:10px;padding:10px;margin-bottom:8px}
 .item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.item-name{font-weight:600; display:flex; align-items:center;}
-.item-sum{font-weight:700;color:var(--accent);white-space:nowrap}
+.item-name{font-weight:600; display:flex; align-items:center; flex-wrap:wrap;}
 .item-meta{font-size:.8rem;color:var(--muted);margin-top:3px}
 .item-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .check-row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
@@ -78,6 +77,20 @@ button:active{transform:scale(.98);opacity:.9}
 .badge.due{background:#5a4a1f;color:#ffe08a}
 
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; flex-shrink: 0; }
+
+/* Поле ввода суммы прямо в карточке счёта */
+.amount-input {
+  width: 100px;
+  padding: 6px 8px;
+  font-size: 1rem;
+  text-align: right;
+  border: 1px solid var(--border);
+  background: #12121f;
+  color: var(--accent);
+  font-weight: bold;
+  border-radius: 8px;
+}
+.amount-input::placeholder { color: var(--muted); font-weight: normal; }
 
 .chart-container{display:flex;flex-direction:column;align-items:center;margin-bottom:16px}
 .donut-chart{
@@ -143,7 +156,7 @@ button:active{transform:scale(.98);opacity:.9}
   <div class="card">
     <h2>Счета к оплате</h2>
     <div id="billsList"></div>
-    <div class="hint">Галочка = оплачено. Дата ставится автоматически.</div>
+    <div class="hint">Впишите сумму, когда получите счёт. Она сохранится только для этого месяца.</div>
   </div>
 
   <div class="card">
@@ -182,8 +195,6 @@ button:active{transform:scale(.98);opacity:.9}
     <h2 id="billFormTitle">Добавить счёт</h2>
     <label>Название</label>
     <input id="bName" placeholder="Электричество">
-    <label>Сумма, €</label>
-    <input id="bSum" type="number" step="0.01" min="0" placeholder="12.84" inputmode="decimal">
     <label>Категория</label>
     <select id="bCategory"></select>
     <label>Периодичность</label>
@@ -207,6 +218,7 @@ button:active{transform:scale(.98);opacity:.9}
     <input id="bNote" placeholder="">
     <button class="btn-main" id="saveBillBtn" onclick="addBill()">Сохранить счёт</button>
     <button class="btn-small" id="cancelBillBtn" style="display:none;width:100%;margin-top:8px" onclick="cancelBillEdit()">Отмена</button>
+    <div class="hint">Суммы здесь больше нет. Она вводится каждый месяц отдельно.</div>
   </div>
 
   <div class="card">
@@ -270,6 +282,28 @@ function loadState(){
         {id: 'c4', name: 'Другое', color: DEFAULT_COLORS[3]}
       ];
     }
+
+    // МИГРАЦИЯ ДАННЫХ (перенос старых сумм из шаблонов в месяцы)
+    let needsSave = false;
+    state.bills.forEach(b => {
+      if (b.sum !== undefined) {
+        // Если у шаблона была сумма, переносим её в текущий месяц и во все прошлые,
+        // где этот счёт должен быть оплачен
+        Object.keys(state.months).forEach(mKey => {
+          const md = state.months[mKey];
+          if(!md.payments) md.payments = {};
+          if(!md.payments[b.id]) md.payments[b.id] = {paid:false, date:''};
+          if(md.payments[b.id].amount === undefined) {
+             // Вписываем старую сумму, чтобы история не обнулилась
+             md.payments[b.id].amount = b.sum;
+          }
+        });
+        delete b.sum; // Удаляем сумму из шаблона навсегда
+        needsSave = true;
+      }
+    });
+    if(needsSave) saveState();
+
   }catch(e){ console.error(e); }
 }
 
@@ -278,7 +312,10 @@ function getOtherCategory() {
 }
 
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
-function fmt(num){ return (Number(num)||0).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €'; }
+function fmt(num){ 
+  if(num === undefined || num === null || num === '') return '0.00 €';
+  return (Number(num)||0).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €'; 
+}
 function pad(n){ return String(n).padStart(2,'0'); }
 function monthKey(y, m){ return y + '-' + pad(m); }
 function parseMonthKey(k){ const [y,m] = k.split('-').map(Number); return {year:y, month:m}; }
@@ -372,20 +409,20 @@ function renderMonth(){
       <div class="item">
         <div class="item-head">
           <div class="item-name">${escapeHtml(inc.desc)}</div>
-          <div class="item-sum">${fmt(inc.sum)}</div>
+          <div class="item-sum" style="color:var(--accent)">${fmt(inc.sum)}</div>
         </div>
         <div class="item-actions"><button class="btn-small" onclick="deleteIncome('${inc.id}')">Удалить</button></div>
       </div>`;
   });
 
-  // Счета
+  // Счета (с вводом суммы)
   const billsBox = document.getElementById('billsList');
   billsBox.innerHTML = '';
   const due = billsDueForMonth(currentMonth);
   if(!due.length) billsBox.innerHTML = '<div class="empty">В этом месяце счетов нет</div>';
   
   due.forEach(bill => {
-    const pay = md.payments[bill.id] || {};
+    const pay = md.payments[bill.id] || {paid:false, date:'', amount:''};
     const paid = !!pay.paid;
     let cat = state.categories.find(c => c.id === bill.categoryId);
     if (!cat && !bill.categoryId) cat = getOtherCategory();
@@ -401,7 +438,9 @@ function renderMonth(){
             </div>
             ${bill.note ? `<div class="item-meta">${escapeHtml(bill.note)}</div>` : ''}
           </div>
-          <div class="item-sum">${fmt(bill.sum)}</div>
+          <div>
+            <input type="number" class="amount-input" placeholder="Сумма €" value="${pay.amount !== undefined && pay.amount !== '' ? pay.amount : ''}" onchange="updateBillAmount('${bill.id}', this.value)">
+          </div>
         </div>
         <div class="check-row">
           <input type="checkbox" ${paid?'checked':''} onchange="togglePaid('${bill.id}', this.checked)">
@@ -442,17 +481,35 @@ function renderMonth(){
   renderChart();
 }
 
+// Функция обновления суммы в конкретном месяце
+function updateBillAmount(id, val) {
+  const md = getMonthData(currentMonth);
+  if(!md.payments[id]) md.payments[id] = {paid:false, date:''};
+  md.payments[id].amount = val !== '' ? parseFloat(val) : '';
+  saveState();
+  renderMonthTotals();
+  renderChart();
+}
+
 function renderMonthTotals(){
   const md = getMonthData(currentMonth);
   const due = billsDueForMonth(currentMonth);
+  
   const income = md.incomes.reduce((s,i)=>s+(Number(i.sum)||0),0);
-  const billsSum = due.reduce((s,b)=>s+(Number(b.sum)||0),0);
+  
+  let billsSum = 0;
+  let paidSum = 0;
+
+  due.forEach(b => {
+    const pay = md.payments[b.id] || {};
+    const amt = Number(pay.amount) || 0;
+    billsSum += amt;
+    if(pay.paid) paidSum += amt;
+  });
+
   const oneoffSum = md.oneoffs.reduce((s,o)=>s+(Number(o.sum)||0),0);
   const total = billsSum + oneoffSum;
-
-  let paidSum = 0;
-  due.forEach(b => { if(md.payments[b.id]?.paid) paidSum += Number(b.sum)||0; });
-  md.oneoffs.forEach(o => { paidSum += Number(o.sum)||0; });
+  paidSum += oneoffSum;
 
   document.getElementById('sumIncome').textContent = fmt(income);
   document.getElementById('sumTotal').textContent = fmt(total);
@@ -471,8 +528,17 @@ function renderChart(){
   const due = billsDueForMonth(currentMonth);
   
   let expenses = [];
-  due.forEach(b => expenses.push({ sum: Number(b.sum)||0, catId: b.categoryId }));
-  md.oneoffs.forEach(o => expenses.push({ sum: Number(o.sum)||0, catId: o.categoryId }));
+  
+  due.forEach(b => {
+    const pay = md.payments[b.id] || {};
+    const amt = Number(pay.amount) || 0;
+    if(amt > 0) expenses.push({ sum: amt, catId: b.categoryId });
+  });
+  
+  md.oneoffs.forEach(o => {
+    const amt = Number(o.sum) || 0;
+    if(amt > 0) expenses.push({ sum: amt, catId: o.categoryId });
+  });
 
   const totalExp = expenses.reduce((s,e)=>s+e.sum, 0);
   
@@ -481,7 +547,7 @@ function renderChart(){
 
   expenses.forEach(e => {
     let cid = e.catId;
-    if (!cid) cid = otherCat ? otherCat.id : 'none'; // Если нет категории, принудительно кидаем в "Другое"
+    if (!cid) cid = otherCat ? otherCat.id : 'none';
     grouped[cid] = (grouped[cid] || 0) + e.sum;
   });
 
@@ -552,7 +618,7 @@ function deleteIncome(id){
 
 function togglePaid(id, checked){
   const md = getMonthData(currentMonth);
-  if(!md.payments[id]) md.payments[id] = {paid:false, date:''};
+  if(!md.payments[id]) md.payments[id] = {paid:false, date:'', amount:''};
   md.payments[id].paid = checked;
   if(checked && !md.payments[id].date) md.payments[id].date = todayISO();
   if(!checked) md.payments[id].date = '';
@@ -560,7 +626,7 @@ function togglePaid(id, checked){
 }
 function setPayDate(id, val){
   const md = getMonthData(currentMonth);
-  if(!md.payments[id]) md.payments[id] = {paid:false, date:''};
+  if(!md.payments[id]) md.payments[id] = {paid:false, date:'', amount:''};
   md.payments[id].date = val;
   if(val) md.payments[id].paid = true;
   saveState(); renderMonth();
@@ -603,22 +669,20 @@ function deleteOneOff(id){
 // --- Счета-шаблоны ---
 function addBill(){
   const name = document.getElementById('bName').value.trim();
-  const sum = parseFloat(document.getElementById('bSum').value);
   const catId = document.getElementById('bCategory').value || null;
   const period = Number(document.getElementById('bPeriod').value);
   const firstMonth = Number(document.getElementById('bFirstMonth').value);
   const note = document.getElementById('bNote').value.trim();
 
   if(!name) return alert('Введите название');
-  if(!Number.isFinite(sum) || sum <= 0) return alert('Введите сумму');
 
   if(editingBillId){
     const b = state.bills.find(x => x.id === editingBillId);
-    if(b){ Object.assign(b, {name, sum, categoryId: catId, period, firstMonth, note}); }
+    if(b){ Object.assign(b, {name, categoryId: catId, period, firstMonth, note}); }
     editingBillId = null; cancelBillEdit();
   } else {
-    state.bills.push({id: uid(), name, sum, categoryId: catId, period, firstMonth, note});
-    document.getElementById('bName').value = ''; document.getElementById('bSum').value = ''; document.getElementById('bNote').value = '';
+    state.bills.push({id: uid(), name, categoryId: catId, period, firstMonth, note});
+    document.getElementById('bName').value = ''; document.getElementById('bNote').value = '';
   }
   saveState(); renderBillsTemplates(); renderMonth();
 }
@@ -628,7 +692,6 @@ function editBill(id){
   if(!b) return;
   editingBillId = id;
   document.getElementById('bName').value = b.name || '';
-  document.getElementById('bSum').value = b.sum || '';
   document.getElementById('bCategory').value = b.categoryId || '';
   document.getElementById('bPeriod').value = String(b.period || 1);
   document.getElementById('bFirstMonth').value = String(b.firstMonth || 1);
@@ -641,7 +704,7 @@ function editBill(id){
 
 function cancelBillEdit(){
   editingBillId = null;
-  document.getElementById('bName').value = ''; document.getElementById('bSum').value = ''; document.getElementById('bCategory').value = ''; document.getElementById('bNote').value = '';
+  document.getElementById('bName').value = ''; document.getElementById('bCategory').value = ''; document.getElementById('bNote').value = '';
   document.getElementById('billFormTitle').textContent = 'Добавить счёт';
   document.getElementById('saveBillBtn').textContent = 'Сохранить счёт';
   document.getElementById('cancelBillBtn').style.display = 'none';
@@ -672,7 +735,6 @@ function renderBillsTemplates(){
             </div>
             <div class="item-meta">${periodText}${b.period !== 1 ? ' • ' + MONTH_NAMES[(b.firstMonth||1)-1] : ''}</div>
           </div>
-          <div class="item-sum">${fmt(b.sum)}</div>
         </div>
         <div class="item-actions">
           <button class="btn-small" onclick="editBill('${b.id}')">Редактировать</button>
@@ -713,12 +775,19 @@ function renderHistory(){
   Array.from(keys).sort().reverse().forEach(key => {
     const md = state.months[key];
     if(!md && key !== currentMonthKey()) return;
+    
     const due = billsDueForMonth(key);
-    const billsSum = due.reduce((s,b)=>s+(Number(b.sum)||0),0);
+    let billsSum = 0;
+    due.forEach(b => {
+      const pay = md?.payments?.[b.id] || {};
+      billsSum += Number(pay.amount)||0;
+    });
+
     const oneoffSum = (md?.oneoffs||[]).reduce((s,o)=>s+(Number(o.sum)||0),0);
     const income = (md?.incomes||[]).reduce((s,i)=>s+(Number(i.sum)||0),0);
     const total = billsSum + oneoffSum;
     const rest = income - total;
+    
     if(total === 0 && income === 0) return;
 
     box.innerHTML += `
